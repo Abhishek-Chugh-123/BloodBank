@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Blood Bridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand { font-weight: bold; color: #dc3545 !important; }
+        .btn-primary { background-color: #dc3545; border-color: #dc3545; }
+        .btn-primary:hover { background-color: #b02a37; border-color: #b02a37; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-tint"></i> Blood Bridge
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/requests/all">Blood Requests</a>
+                <a class="nav-link" href="/patients/donors">Find Donors</a>
+                <a class="nav-link" href="/patients/register">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1><i class="fas fa-tint text-danger"></i> About Blood Bridge</h1>
+                <p class="lead">Connecting lives through the gift of blood donation</p>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <h3>Our Mission</h3>
+                <p>Blood Bridge is dedicated to creating a seamless connection between blood donors and patients in need. We believe that every drop of blood counts and every life matters.</p>
+                <p>Our platform makes it easy for patients to request blood and for generous donors to respond quickly, especially in emergency situations.</p>
+            </div>
+            <div class="col-lg-6">
+                <h3>How It Works</h3>
+                <ol>
+                    <li><strong>Register:</strong> Sign up as a patient or donor</li>
+                    <li><strong>Request:</strong> Create blood requests with details</li>
+                    <li><strong>Connect:</strong> Donors can view and respond to requests</li>
+                    <li><strong>Save Lives:</strong> Help patients get the blood they need</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Why Blood Donation Matters</h3>
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+                        <h5>Save Lives</h5>
+                        <p>One blood donation can save up to three lives</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-clock fa-3x text-danger mb-3"></i>
+                        <h5>Emergency Ready</h5>
+                        <p>Blood is needed every 2 seconds in emergency situations</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-users fa-3x text-danger mb-3"></i>
+                        <h5>Community Support</h5>
+                        <p>Help build a stronger, healthier community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3>Join Our Community</h3>
+                <p>Ready to make a difference? Register today and become part of our life-saving community.</p>
+                <a href="/patients/register" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Register Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

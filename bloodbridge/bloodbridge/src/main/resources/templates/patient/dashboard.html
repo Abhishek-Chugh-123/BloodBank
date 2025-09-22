@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Blood Bridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand { font-weight: bold; color: #dc3545 !important; }
+        .btn-primary { background-color: #dc3545; border-color: #dc3545; }
+        .btn-primary:hover { background-color: #b02a37; border-color: #b02a37; }
+        .dashboard-card { 
+            border: none; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+            transition: transform 0.3s;
+        }
+        .dashboard-card:hover { transform: translateY(-2px); }
+        .feature-icon { 
+            font-size: 3rem; 
+            margin-bottom: 1rem; 
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-tint"></i> Blood Bridge
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/patients/login">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Welcome Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-success">
+                    <h4>👋 Welcome to Blood Bridge, <span th:text="${patient?.name}">User</span>!</h4>
+                    <p class="mb-0">🎉 <strong>You're all set!</strong> Choose what you'd like to do below - each option has clear instructions to guide you.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Help -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5>🚀 What would you like to do today?</h5>
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-plus-circle text-primary" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Need Blood?</h6>
+                                    <small class="text-muted">Create a request to find donors</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-heart text-danger" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Want to Donate?</h6>
+                                    <small class="text-muted">Browse requests and help others</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-list text-success" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Track Requests</h6>
+                                    <small class="text-muted">View your blood requests</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-user-edit text-info" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Update Profile</h6>
+                                    <small class="text-muted">Keep your info current</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Messages -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0">🆘 Emergency Need</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-plus-circle feature-icon text-primary"></i>
+                        <h5 class="card-title">Create Blood Request</h5>
+                        <p class="card-text">
+                            <strong>Step 1:</strong> Click below<br>
+                            <strong>Step 2:</strong> Fill blood type<br>
+                            <strong>Step 3:</strong> Wait for donors!
+                        </p>
+                        <div class="alert alert-info py-1 mb-2">
+                            <small><i class="fas fa-lightbulb"></i> Takes only 2 minutes</small>
+                        </div>
+                        <a href="/requests/create" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus"></i> Create Request
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0">📋 Track Progress</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-list feature-icon text-success"></i>
+                        <h5 class="card-title">My Requests</h5>
+                        <p class="card-text">
+                            • See active requests<br>
+                            • Check donor responses<br>
+                            • Update details anytime
+                        </p>
+                        <div class="alert alert-success py-1 mb-2">
+                            <small><i class="fas fa-check"></i> Always up-to-date</small>
+                        </div>
+                        <a href="#" onclick="promptForPatientId('my-requests')" class="btn btn-success btn-lg">
+                            <i class="fas fa-eye"></i> View Requests
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0">🔍 Find Help</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-users feature-icon text-info"></i>
+                        <h5 class="card-title">Find Donors</h5>
+                        <p class="card-text">
+                            Search by blood type:<br>
+                            A+, B+, O+, AB+ etc.<br>
+                            Connect directly!
+                        </p>
+                        <div class="alert alert-info py-1 mb-2">
+                            <small><i class="fas fa-users"></i> Real verified donors</small>
+                        </div>
+                        <a href="/patients/donors" class="btn btn-info btn-lg">
+                            <i class="fas fa-search"></i> Find Donors
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h6 class="mb-0">❤️ Help Others</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-search feature-icon text-warning"></i>
+                        <h5 class="card-title">Browse Requests</h5>
+                        <p class="card-text">
+                            See who needs help:<br>
+                            • Urgent cases first<br>
+                            • Filter by location
+                        </p>
+                        <div class="alert alert-warning py-1 mb-2">
+                            <small><i class="fas fa-heart"></i> Make a difference today</small>
+                        </div>
+                        <a href="/requests/all" class="btn btn-warning btn-lg">
+                            <i class="fas fa-heart"></i> Browse All
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Management -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3><i class="fas fa-cog"></i> 🔧 Account Settings</h3>
+                <p class="text-muted">Keep your information updated so donors can reach you easily</p>
+                <hr>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-secondary">
+                    <div class="card-header bg-secondary text-white">
+                        <h6 class="mb-0">✏️ Update Info</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-user-edit feature-icon text-secondary"></i>
+                        <h5 class="card-title">Edit Profile</h5>
+                        <p class="card-text">
+                            Update your:<br>
+                            • Contact details<br>
+                            • Blood type<br>
+                            • Location info
+                        </p>
+                        <div class="alert alert-secondary py-1 mb-2">
+                            <small><i class="fas fa-shield-alt"></i> Your data is secure</small>
+                        </div>
+                        <a href="#" onclick="promptForPatientId('edit')" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-dark">
+                    <div class="card-header bg-dark text-white">
+                        <h6 class="mb-0">👁️ Check Details</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-eye feature-icon text-dark"></i>
+                        <h5 class="card-title">View Profile</h5>
+                        <p class="card-text">
+                            Review your:<br>
+                            • Personal information<br>
+                            • Blood group details<br>
+                            • Contact preferences
+                        </p>
+                        <div class="alert alert-dark py-1 mb-2">
+                            <small><i class="fas fa-eye"></i> Always double-check</small>
+                        </div>
+                        <a href="#" onclick="promptForPatientId('profile')" class="btn btn-dark btn-lg">
+                            <i class="fas fa-user"></i> View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card dashboard-card text-center h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0">📖 Need Help?</h6>
+                    </div>
+                    <div class="card-body">
+                        <i class="fas fa-question-circle feature-icon text-primary"></i>
+                        <h5 class="card-title">Complete Guide</h5>
+                        <p class="card-text">
+                            Step-by-step tutorial:<br>
+                            • How to create requests<br>
+                            • Finding donors<br>
+                            • Safety tips & FAQ
+                        </p>
+                        <div class="alert alert-primary py-1 mb-2">
+                            <small><i class="fas fa-graduation-cap"></i> Perfect for beginners</small>
+                        </div>
+                        <a href="/guide" class="btn btn-primary btn-lg">
+                            <i class="fas fa-book"></i> Read Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beginner's Quick Tips -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5>💡 Quick Tips for Beginners</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center p-3">
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary rounded-pill px-3 py-2">Tip 1</span>
+                                    </div>
+                                    <h6>🩸 Know Your Blood Type</h6>
+                                    <p class="small text-muted">Make sure your blood type is correct in your profile - this helps donors find you faster!</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3">
+                                    <div class="mb-2">
+                                        <span class="badge bg-success rounded-pill px-3 py-2">Tip 2</span>
+                                    </div>
+                                    <h6>⚡ Act Fast for Urgent Cases</h6>
+                                    <p class="small text-muted">Mark your request as "urgent" if needed within 24 hours - this shows first to donors!</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3">
+                                    <div class="mb-2">
+                                        <span class="badge bg-info rounded-pill px-3 py-2">Tip 3</span>
+                                    </div>
+                                    <h6>📞 Keep Contacts Updated</h6>
+                                    <p class="small text-muted">Donors need to reach you quickly - make sure your phone number is current!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card dashboard-card">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-info-circle"></i> 🩸 Blood Donation Guidelines</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3"><strong>Who can donate blood?</strong></p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> <strong>Age:</strong> 18-65 years old</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> <strong>Weight:</strong> At least 50kg (110 lbs)</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> <strong>Health:</strong> No recent illness or medication</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> <strong>Gap:</strong> Wait 8 weeks between donations</li>
+                        </ul>
+                        <div class="alert alert-success py-2 mt-3">
+                            <small><i class="fas fa-heart"></i> <strong>Remember:</strong> One donation can save up to 3 lives!</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card dashboard-card">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-question-circle"></i> 🆘 Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3"><strong>Get support anytime:</strong></p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-book text-primary"></i> 
+                                <strong>Tutorial:</strong> <a href="/guide" class="text-decoration-none">Complete beginner's guide</a>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-phone text-info"></i> 
+                                <strong>Emergency:</strong> Call 911 immediately
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-envelope text-info"></i> 
+                                <strong>Support:</strong> help@bloodbridge.com
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-clock text-info"></i> 
+                                <strong>Hours:</strong> 24/7 support available
+                            </li>
+                        </ul>
+                        <div class="alert alert-info py-2 mt-3">
+                            <small><i class="fas fa-shield-alt"></i> <strong>Safe:</strong> All donor information is verified</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function promptForPatientId(action) {
+            const patientId = prompt('Please enter your Patient ID:');
+            if (patientId) {
+                if (action === 'my-requests') {
+                    window.location.href = '/requests/my-requests?patientId=' + patientId;
+                } else if (action === 'edit') {
+                    window.location.href = '/patients/edit/' + patientId;
+                } else if (action === 'profile') {
+                    window.location.href = '/patients/profile/' + patientId;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

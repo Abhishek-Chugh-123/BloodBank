@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Details - Blood Bridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand { font-weight: bold; color: #dc3545 !important; }
+        .btn-primary { background-color: #dc3545; border-color: #dc3545; }
+        .btn-primary:hover { background-color: #b02a37; border-color: #b02a37; }
+        .blood-group-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .urgency-critical { color: #dc3545; font-weight: bold; }
+        .urgency-urgent { color: #fd7e14; font-weight: bold; }
+        .urgency-normal { color: #28a745; }
+        .status-active { color: #28a745; font-weight: bold; }
+        .status-fulfilled { color: #6c757d; font-weight: bold; }
+        .status-cancelled { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-tint"></i> Blood Bridge
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/requests/all">All Requests</a>
+                <a class="nav-link" href="/patients/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <!-- Alert Messages -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4><i class="fas fa-info-circle"></i> Blood Request Details</h4>
+                            <span class="blood-group-badge" th:text="${request.bloodGroup}">A+</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-hospital"></i> Hospital Information</h5>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Hospital:</strong></td>
+                                        <td th:text="${request.hospital}">Hospital Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Blood Group:</strong></td>
+                                        <td><span class="badge bg-danger" th:text="${request.bloodGroup}">A+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Units Needed:</strong></td>
+                                        <td><span class="badge bg-primary" th:text="${request.units}">2</span> units</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Urgency Level:</strong></td>
+                                        <td>
+                                            <span th:class="'urgency-' + ${#strings.toLowerCase(request.urgencyLevel ?: 'normal')}" 
+                                                  th:text="${request.urgencyLevel ?: 'Normal'}">Normal</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Status:</strong></td>
+                                        <td>
+                                            <span th:class="'status-' + ${#strings.toLowerCase(request.status)}" 
+                                                  th:text="${request.status}">ACTIVE</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-user"></i> Patient Information</h5>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Patient Name:</strong></td>
+                                        <td th:text="${request.patient.name}">Patient Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td th:text="${request.patient.email}">patient@email.com</td>
+                                    </tr>
+                                    <tr th:if="${request.contactNumber != null and request.contactNumber != ''}">
+                                        <td><strong>Contact Number:</strong></td>
+                                        <td th:text="${request.contactNumber}">Phone Number</td>
+                                    </tr>
+                                    <tr th:if="${request.neededBy != null}">
+                                        <td><strong>Needed By:</strong></td>
+                                        <td th:text="${#temporals.format(request.neededBy, 'MMM dd, yyyy HH:mm')}">Date</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Request Date:</strong></td>
+                                        <td th:text="${#temporals.format(request.createdAt, 'MMM dd, yyyy HH:mm')}">Date</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${request.additionalNotes != null and request.additionalNotes != ''}" class="row mt-4">
+                            <div class="col-12">
+                                <h5><i class="fas fa-sticky-note"></i> Additional Notes</h5>
+                                <div class="alert alert-info">
+                                    <p th:text="${request.additionalNotes}" class="mb-0">Additional notes about the request</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <div>
+                                <a href="/requests/all" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to All Requests
+                                </a>
+                            </div>
+                            <div th:if="${request.status == 'ACTIVE'}">
+                                <button type="button" class="btn btn-success" 
+                                        th:onclick="'fulfillRequest(' + ${request.id} + ')'">
+                                    <i class="fas fa-heart"></i> Mark as Fulfilled
+                                </button>
+                                <a th:href="@{'/requests/edit/' + ${request.id}}" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Edit Request
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <h5><i class="fas fa-heart"></i> Can you help?</h5>
+                        <p class="mb-3">If you have the matching blood group and can donate, please contact the patient directly.</p>
+                        <p class="mb-0"><strong>Every donation can save up to 3 lives!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function fulfillRequest(requestId) {
+            if (confirm('Are you sure you want to mark this request as fulfilled?')) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/requests/fulfill/' + requestId;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+</body>
+</html>
